@@ -8,7 +8,7 @@ This project is a pixel-perfect conversion from Figma design to responsive HTML 
 
 Open terminal and run:
 
-git clone https://github.com/USERNAME/REPO_NAME.git
+git clone "Repository URL"
 
 ### Step 2: Open Project Folder
 
