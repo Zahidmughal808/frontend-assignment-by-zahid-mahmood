@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Paid Media Earnings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/@material-tailwind/html@latest/dist/material-tailwind.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+</head>
+
+<body class="bg-[#eceefd]">
+  <header class="bg-blue-600 h-16 flex items-center justify-between px-6 text-white">
+    <button id="menuBtn" class="lg:hidden text-white text-2xl">☰</button>
+    <select class="bg-white text-gray-800 px-3 py-2 rounded-md text-sm min-w-[200px]">
+      <option>June 2022</option>
+      <option>July 2023</option>
+      <option>March 2024</option>
+      <option>April 2025</option>
+      <option>January 2026</option>
+    </select>
+    <img src="https://i.pravatar.cc/40" class="rounded-full" alt="Profile" />
+  </header>
+
+  <div class="flex min-h-screen">
+    <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40 lg:hidden"></div>
+
+    <aside id="sidebar"
+      class="fixed lg:static min-h-screen top-0 left-0 w-64 bg-white border-r transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50">
+      <div class="flex justify-end p-4 lg:hidden">
+        <button id="closeSidebar" class="text-gray-600 text-2xl hover:text-red-500">
+          ✕
+        </button>
+      </div>
+      <nav class="p-4 space-y-2">
+        <a class="flex items-center px-4 py-2 rounded hover:bg-gray-100" href="#">
+          <i class="fas fa-tachometer-alt mr-2"></i>
+          Dashboard
+        </a>
+        <a class="flex items-center px-4 py-2 rounded bg-blue-50 text-blue-600 font-medium" href="#">
+          <i class="fas fa-credit-card mr-2"></i>
+          Review Paid Media
+        </a>
+        <a class="flex items-center px-4 py-2 rounded hover:bg-gray-100" href="#">
+          <i class="fab fa-youtube mr-2"></i>
+          YouTube Earnings
+        </a>
+        <a class="flex items-center px-4 py-2 rounded hover:bg-gray-100" href="#">
+          <i class="fas fa-users mr-2"></i>
+          Creator Summary
+        </a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-6 min-w-0">
+      <section class="shadow bg-white p-6 rounded-md">
+        <section class="mb-4">
+          <div class="flex items-center gap-3">
+            <h1 class="text-xl font-semibold">Paid Media Earnings</h1>
+            <span
+              class="bg-white text-green-500 text-xs text-center font-medium border border-green-500 px-2 py-1 rounded min-w-[100px]">PROCESSED</span>
+          </div>
+
+          <div class="flex gap-6 mt-3 border-b">
+            <button class="pb-2 border-b-2 border-blue-600 text-blue-600 font-medium uppercase">
+              Line Details
+            </button>
+            <button class="pb-2 text-gray-500 hover:text-blue-600 uppercase">
+              Summary
+            </button>
+            <button class="pb-2 text-gray-500 hover:text-blue-600 uppercase">
+              Modification Logs
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-wrap gap-2 items-center mb-4 font-medium">
+          <select class="px-3 py-1 border rounded-full text-sm min-w-[120px]">
+            <option>Order title</option>
+          </select>
+          <select class="px-3 py-1 border rounded-full text-sm min-w-[120px]">
+            <option>KPE ID</option>
+          </select>
+          <select class="px-3 py-1 border rounded-full text-sm min-w-[120px]">
+            <option>Type</option>
+          </select>
+          <select class="px-3 py-1 border rounded-full text-sm min-w-[120px]">
+            <option>Message</option>
+          </select>
+          <span class="text-sm text-gray-500">1000 Total Records</span>
+        </section>
+
+        <section class="bg-white rounded-xl p-4 overflow-x-auto relative">
+          <table id="mediaTable" class="display w-full text-sm">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Advertiser</th>
+                <th>Line Item</th>
+                <th>Order</th>
+                <th>Group</th>
+                <th>YT Channel ID</th>
+                <th>Channel Name</th>
+                <th>Rate ($)</th>
+                <th>Impressions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+              <tr>
+                <td>⚠</td>
+                <td>Hepmil</td>
+                <td>Lactezin 15s</td>
+                <td>PH/2022</td>
+                <td>-</td>
+                <td>UC23423</td>
+                <td>slytheminer</td>
+                <td>3.5</td>
+                <td>5021</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+  <script src="https://unpkg.com/@material-tailwind/html@latest/dist/material-tailwind.min.js"></script>
+
+  <script src="./js/main.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $("#mediaTable").DataTable({
+        responsive: true,
+        scrollX: true,
+        autoWidth: false,
+        pageLength: 10,
+        lengthChange: false,
+        columnDefs: [
+          { responsivePriority: 1, targets: 0 },
+          { responsivePriority: 2, targets: 1 },
+          { responsivePriority: 3, targets: 2 },
+        ],
+        language: {
+          search: "Search:",
+          paginate: {
+            previous: "←",
+            next: "→",
+          },
+        },
+      });
+    });
+  </script>
+</body>
+
+</html>

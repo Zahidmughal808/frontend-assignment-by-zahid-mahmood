@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Earnings Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/@material-tailwind/html@latest/styles/material-tailwind.css" />
+  <script src="https://unpkg.com/@material-tailwind/html@latest/scripts/script.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-[#eceefd] overflow-x-hidden">
+  <header class="bg-blue-600 h-12 flex items-center justify-between px-6 text-white">
+    <button id="menuBtn" class="lg:hidden text-white text-2xl">☰</button>
+  </header>
+
+  <header class="hidden lg:block bg-amber-500 text-white px-6 py-4 flex justify-between items-center text-sm">
+    <span>🏆 You might be eligible for a $500k licensing deal.</span>
+    <span class="cursor-pointer text-black">›</span>
+  </header>
+
+  <div class="flex min-h-screen gap-4 p-0 lg:p-4 md:p-6">
+    <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40 lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed lg:static inset-x-0
+      top-0 md:flex w-full w-[280px] lg:w-[320px] 
+       flex flex-col flex-shrink-0 gap-0 lg:gap-5
+        text-white lg:text-[#20272E]
+      flex-shrink-0 rounded-sm transform -translate-y-full lg:translate-y-0 transition-transform duration-300 z-50">
+      <div class="flex justify-start p-3 lg:hidden bg-[#304aea]">
+        <button id="closeSidebar" class="text-white text-xl">
+          ✕
+        </button>
+      </div>
+      <nav class="space-y-1 bg-[#304aea] lg:bg-white">
+        <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition">
+          <i class="fa-solid fa-house text-sm"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 font-medium ml-2 mr-2">
+          <i class="fa-solid fa-wallet text-sm"></i>
+          <span class="flex items-center justify-between w-full">
+            <span class="text-[#304aea]">Earnings</span>
+            <span class="cursor-pointer text-gray-400 text-lg">›</span>
+          </span>
+        </a>
+
+        <a href="#" class="flex items-center justify-between px-4 py-3 text-gray-400 cursor-not-allowed">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-chart-line text-sm"></i>
+            <span>Analytics</span>
+          </div>
+          <span class="text-xs text-[#20272E] px-2 py-0.5">
+            Soon
+          </span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition">
+          <i class="fa-solid fa-user text-sm"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition">
+          <i class="fa-solid fa-puzzle-piece text-sm"></i>
+          <span>Apps</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition">
+          <i class="fa-solid fa-gear text-sm"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition">
+          <i class="fa-solid fa-right-from-bracket text-sm"></i>
+          Logout
+        </button>
+      </nav>
+      <div class="bg-white p-4 text-[#20272E]">
+        <p class="text-xs uppercase text-gray-500">Talent Manager</p>
+        <p class="font-semibold text-md">Adam Hunter</p>
+
+        <div class="space-y-2 mt-4">
+          <div class="flex flex-col">
+            <span class="text-xs text-gray-500 uppercase">Email</span>
+            <span class="font-medium">adam.hunter@email.com</span>
+          </div>
+
+          <div class="flex flex-col">
+            <span class="text-xs text-gray-500 uppercase">Phone</span>
+            <span class="font-medium">+1 555 7932</span>
+          </div>
+
+          <div class="flex flex-col">
+            <span class="text-xs text-gray-500 uppercase">Discord</span>
+            <span class="font-medium">@adam.hunter</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0">
+      <div class="flex flex-col">
+        <div class="flex flex-col bg-white md:flex-row justify-between items-start md:items-center gap-4 px-4 py-3">
+          <h1 class="text-xl font-semibold">Earnings</h1>
+          <div class="flex gap-3 lg:flex-row flex-wrap items-end">
+            <div class="flex flex-col min-w-[180px]">
+              <label class="text-xs text-gray-500 mb-1">Date range</label>
+              <div class="flex items-center border rounded-lg px-3 py-2 bg-white">
+                <svg class="w-4 h-4 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-width="2"
+                    d="M8 7V3M16 7V3M3 11H21M5 5H19A2 2 0 0121 7V19A2 2 0 0119 21H5A2 2 0 013 19V7A2 2 0 015 5Z" />
+                </svg>
+                <span class="text-md">July 2025</span>
+              </div>
+            </div>
+
+            <button
+              class="bg-white border border-blue-600 text-[#304aea] uppercase font-semibold min-w-[180px] px-5 py-2 rounded-lg shadow">
+              Download CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="flex lg:flex-row flex-wrap bg-[#f7f9ff] gap-4 border-b border-grey-400">
+          <div class="flex-1 p-4">
+            <p class="text-xs text-[#20272E] uppercase">Next Payday is March 26</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-lg font-semibold">$2,587.23</span>
+              <span class="text-green-500 text-xs bg-green-100 px-2 py-1 rounded">+34.6%</span>
+            </div>
+          </div>
+          <div class="flex-1 p-4">
+            <p class="text-xs text-[#20272E] uppercase">Last Payday was May 26</p>
+            <span class="text-lg font-semibold">$1,924.82</span>
+          </div>
+          <div class="flex-1 p-4">
+            <p class="text-xs text-[#20272E] uppercase">Total Earnings This Year</p>
+            <span class="text-lg font-semibold">$100,099</span>
+          </div>
+        </div>
+
+        <div class="bg-[#f7f9ff] flex flex-wrap md:flex-row p-5 gap-4">
+          <div class="flex-1 bg-white border rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-[#20272E] uppercase">Bent Pixels Earnings</p>
+            <p class="text-lg font-semibold">$100,099</p>
+          </div>
+
+          <div class="flex-1 bg-white border rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-[#20272E] uppercase">YouTube Adsense Earnings</p>
+            <p class="text-lg font-semibold">$17,894</p>
+          </div>
+        </div>
+
+        <section class="flex flex-col lg:flex-row gap-6 bg-[#f5f7fe] p-6">
+          <div class="flex-1 p-6 flex flex-col items-center justify-center relative">
+            <div class="relative w-full max-w-[300px] aspect-[2/1]">
+              <canvas id="gaugeChart"></canvas>
+            </div>
+            <div class="flex flex-col items-center absolute bottom-5">
+              <span class="text-xs uppercase tracking-wide text-[#20272E]">
+                Total Earnings
+              </span>
+              <span class="text-xl font-semibold text-[#20272E]">
+                $2,503,487.23
+              </span>
+            </div>
+
+          </div>
+
+          <div class="flex-1 bg-white rounded-xl shadow-sm p-6 flex flex-col justify-center gap-3 text-[#20272E]">
+            <div class="flex justify-between items-center text-sm border-b pb-2">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>
+                <span>Net YouTube Revenue</span>
+              </div>
+              <span class="font-medium">$58,062.21</span>
+            </div>
+            <div class="flex justify-between items-center text-sm border-b pb-2">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                <span>Net UGC Rights Mgmt.</span>
+              </div>
+              <span class="font-medium">$20,984.00</span>
+            </div>
+            <div class="flex justify-between items-center text-sm border-b pb-2">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-orange-500 rounded-full"></span>
+                <span>Branded Revenue</span>
+              </div>
+              <span class="font-medium">$10,940.34</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-green-500 rounded-full"></span>
+                <span>Reserved Media Revenue</span>
+              </div>
+              <span class="font-medium">$30,094.22</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white p-5 overflow-hidden">
+          <div class="relative w-full h-[280px]">
+            <canvas id="barChart"></canvas>
+          </div>
+        </section>
+
+        <div class="bg-white p-4 md:p-5 shadow-sm overflow-x-auto max-w-full">
+          <table class="w-full text-sm border border-[#eceff1]">
+            <thead class="bg-[#eceff1]">
+              <tr>
+                <th class="p-3 text-left">Channel</th>
+                <th>Net YouTube</th>
+                <th>UGC</th>
+                <th>Branded</th>
+                <th>Reserved</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr class="border-b">
+                <td class="p-3 font-medium">Channel Name 1</td>
+                <td>9,551</td>
+                <td>7,599</td>
+                <td>6,163</td>
+                <td>4,040</td>
+                <td class="font-semibold">27,353</td>
+              </tr>
+
+              <tr class="border-b">
+                <td class="p-3 font-medium">Channel Name 2</td>
+                <td>764</td>
+                <td>3,317</td>
+                <td>4,345</td>
+                <td>3,435</td>
+                <td class="font-semibold">11,861</td>
+              </tr>
+
+              <tr>
+                <td class="p-3 font-medium">Channel Name 3</td>
+                <td>5,784</td>
+                <td>1,791</td>
+                <td>6,330</td>
+                <td>9,280</td>
+                <td class="font-semibold">23,185</td>
+              </tr>
+              <tr class="border-b">
+                <td class="p-3 font-medium">Channel Name 2</td>
+                <td>764</td>
+                <td>3,317</td>
+                <td>4,345</td>
+                <td>3,435</td>
+                <td class="font-semibold">11,861</td>
+              </tr>
+
+              <tr>
+                <td class="p-3 font-medium">Channel Name 3</td>
+                <td>5,784</td>
+                <td>1,791</td>
+                <td>6,330</td>
+                <td>9,280</td>
+                <td class="font-semibold">23,185</td>
+              </tr>
+              <tr class="border-b">
+                <td class="p-3 font-medium">Channel Name 2</td>
+                <td>764</td>
+                <td>3,317</td>
+                <td>4,345</td>
+                <td>3,435</td>
+                <td class="font-semibold">11,861</td>
+              </tr>
+
+              <tr>
+                <td class="p-3 font-medium">Channel Name 3</td>
+                <td>5,784</td>
+                <td>1,791</td>
+                <td>6,330</td>
+                <td>9,280</td>
+                <td class="font-semibold">23,185</td>
+              </tr>
+              <tr class="border-b">
+                <td class="p-3 font-medium">Channel Name 2</td>
+                <td>764</td>
+                <td>3,317</td>
+                <td>4,345</td>
+                <td>3,435</td>
+                <td class="font-semibold">11,861</td>
+              </tr>
+
+              <tr>
+                <td class="p-3 font-medium">Channel Name 3</td>
+                <td>5,784</td>
+                <td>1,791</td>
+                <td>6,330</td>
+                <td>9,280</td>
+                <td class="font-semibold">23,185</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/main.js"></script>
+
+  <script>
+    const gaugeCtx = document.getElementById('gaugeChart');
+    new Chart(gaugeCtx, {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [35, 25, 20, 20],
+          backgroundColor: [
+            '#3b82f6', // Blue
+            '#ef4444', // Red
+            '#f97316', // Orange
+            '#22c55e'  // Green
+          ],
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        rotation: -90,
+        circumference: 180,
+
+        cutout: '78%',
+        responsive: true,
+
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("revenueChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["YouTube", "UGC", "Branded", "Reserved"],
+        datasets: [
+          {
+            data: [58062, 20984, 10940, 30094],
+            backgroundColor: ["#2563EB", "#22C55E", "#F59E0B", "#EF4444"],
+            borderWidth: 0,
+          },
+        ],
+      },
+      options: {
+        plugins: { legend: { position: "bottom" } },
+      },
+    });
+
+
+    const barCtx = document.getElementById('barChart');
+    new Chart(barCtx, {
+      type: 'bar',
+
+      data: {
+        labels: [
+          'Net YouTube Revenue',
+          'UGC Rights Mgmt',
+          'Branded Revenue',
+          'Reserved Media'
+        ],
+        datasets: [{
+          data: [9551, 7599, 6163, 4040],
+          backgroundColor: [
+            '#2563eb',
+            '#38bdf8',
+            '#ef4444',
+            '#f97316'
+          ],
+          borderRadius: 2,
+          maxBarThickness: 48
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            suggestedMax: 12000,
+            position: 'right',
+            ticks: {
+              stepSize: 3000,
+              color: '#6b7280',
+              font: {
+                size: 12
+              },
+              callback: function (value) {
+                return value === 0 ? '0' : value / 1000 + 'k';
+              }
+            },
+            grid: {
+              drawBorder: false,
+              color: '#e5e7eb',
+            }
+          },
+          x: {
+            ticks: {
+              color: '#304aea',
+              font: {
+                size: 11
+              }
+            },
+            grid: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
